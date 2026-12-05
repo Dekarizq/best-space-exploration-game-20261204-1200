@@ -327,7 +327,7 @@ function drawTitle(ctx, S, W, H) {
   centerText(ctx, [
     { font: 'bold 54px system-ui, sans-serif', color: '#ffffff', text: 'ASTRAL', y: H / 2 - 130 },
     { font: 'bold 54px system-ui, sans-serif', color: '#7fb7ff', text: 'CARTOGRAPHER', y: H / 2 - 74 },
-    { font: 'italic 18px system-ui, sans-serif', color: '#ffd27a', text: 'Chart nine lost systems. Bring the map home.', y: H / 2 - 40 },
+    { font: 'italic 18px system-ui, sans-serif', color: '#ffd27a', text: 'Chart five lost systems. Bring the map home.', y: H / 2 - 40 },
     { font: '15px system-ui, sans-serif', color: '#dbe7ff', text: 'Pilot the survey ship SV Lantern. Scan 12 planets and anomalies, mine asteroids,', y: H / 2 + 6 },
     { font: '15px system-ui, sans-serif', color: '#dbe7ff', text: 'dodge pirates and solar flares, and find the lost Aurora Vault in the final system.', y: H / 2 + 28 },
     { font: 'bold 15px system-ui, sans-serif', color: '#8affd1', text: 'CLICK or press ENTER to launch', y: H / 2 + 72 },
@@ -540,7 +540,7 @@ export function draw(ctx, S, W, H, time) {
   }
   ctx.globalAlpha = 1;
 
-  drawShip(ctx, S.ship, time, S.thrusting);
+  drawShip(ctx, S.ship, time, S.thrusting || S.stagedThrust);
 
   // World border.
   ctx.strokeStyle = 'rgba(120,180,255,0.25)';

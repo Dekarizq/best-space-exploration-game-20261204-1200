@@ -6,6 +6,7 @@ import { createInput } from './input.js';
 import { createAudio } from './audio.js';
 import { draw } from './render.js';
 import { applyShot } from './shots.js';
+import { chooseCheaperRoute } from './route.js';
 import { clamp, dist, angleTo, fmt } from './random.js';
 
 const canvas = document.getElementById('game');
@@ -73,6 +74,7 @@ function createState(seedText) {
     message: '', hint: 'WASD thrust · Click waypoint · E scan · F laser · P pause',
     nearStation: null,
     thrusting: false,
+    stagedThrust: false,
     stats: { scanned: 0, mined: 0, kills: 0, jumps: 0 },
     deathReason: '',
     collideCd: 0,
@@ -345,13 +347,19 @@ function update(S, dt) {
     }
   }
 
-  // --- Mouse waypoint ---
+  // --- Mouse waypoint: price the route first, then commit to it. ---
   if (input.mouse.clicked) {
     audio.unlock();
     const wx = S.camera.x + (input.mouse.clickX - W / 2);
     const wy = S.camera.y + (input.mouse.clickY - H / 2);
     S.waypoint = { x: wx, y: wy };
-    S.message = 'Autopilot waypoint set.';
+    const station = sys.stations[0];
+    const choice = station
+      ? chooseCheaperRoute(S.ship, S.waypoint, station)
+      : null;
+    S.message = choice && choice.route === 'via-station'
+      ? 'Autopilot waypoint set — via ' + station.name + ' saves ' + choice.saved + ' fuel (+' + choice.extraTime + 's).'
+      : 'Autopilot waypoint set — direct burn costs ' + (choice ? choice.directCost : '?') + ' fuel.';
   }
 
   // --- Scan ---

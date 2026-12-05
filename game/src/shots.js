@@ -36,20 +36,36 @@ export function applyShot(S, shot) {
     S.ship.y = p.y + 40;
     S.ship.vx = 24; S.ship.vy = -8;
     S.ship.angle = -0.4;
-    S.ship.fuel = 82; S.ship.hull = 91;
+    S.ship.fuel = 64; S.ship.hull = 91;
     S.credits = 340; S.helium = 24; S.ferrite = 31; S.xeno = 6;
     S.charted = 5;
+    // Mission clock reads 08:14, not 00:00: time already spent is part of the
+    // route decision (fuel 64% after 8 minutes of flying).
+    S.elapsed = 494;
+    // Keep the thruster flame visible in the staged frame: the ship is
+    // mid-burn toward the next target, so thrust and drift read at a glance.
+    S.stagedThrust = true;
+    for (let i = 0; i < 10; i++) {
+      S.particles.push({
+        x: S.ship.x - Math.cos(S.ship.angle) * (16 + i * 7),
+        y: S.ship.y - Math.sin(S.ship.angle) * (16 + i * 7) + (i % 3 - 1) * 4,
+        vx: -Math.cos(S.ship.angle) * 60, vy: -Math.sin(S.ship.angle) * 60,
+        life: 0.9, maxLife: 1, size: 2, color: '#ff9d3c',
+      });
+    }
     sys.planets[0].scanned = true;
     sys.planets[1].scanned = true;
     sys.anomalies[0].scanned = true;
     S.log = [
       '✓ Charted Tess — a scarred rocky world (+30cr).',
       '✓ Charted Orin — a blue ocean world (+30cr).',
-      '✓ Scanned Whisper Signal — strange harmonics (+40cr).',
+      '◆ Whisper Signal decoded — next gate charted (+40cr).',
       'Mined Ferrite +8 from asteroid field.',
       'Docked at Wayfarer Rest — refuelled.',
     ];
-    S.message = 'Next target: scan the anomaly to the east — press E in range.';
+    // Fuel and time make the route a decision: the direct burn costs more
+    // than swinging by the station, and the decoded signal changed the plan.
+    S.message = 'Fuel 64% — direct burn costs 18 fuel, via station only 9. Next: scan the anomaly east — press E in range.';
     S.camera.x = S.ship.x;
     S.camera.y = S.ship.y;
     // A couple of asteroids drifting nearby for texture.
@@ -66,9 +82,21 @@ export function applyShot(S, shot) {
     S.ship.x = a.x - 190;
     S.ship.y = a.y + 70;
     S.ship.angle = 0.35;
-    S.ship.fuel = 74; S.ship.hull = 88;
+    S.ship.fuel = 58; S.ship.hull = 88;
     S.credits = 410; S.helium = 18; S.ferrite = 22; S.xeno = 9;
     S.charted = 7;
+    // Mission clock reads 11:02: the scan is three minutes into the route
+    // the decoded signal set, with fuel down from 64% to 58%.
+    S.elapsed = 662;
+    // The discovery lands: a burst of light on the anomaly as the scan bites.
+    for (let i = 0; i < 16; i++) {
+      const ang = (i / 16) * Math.PI * 2;
+      S.particles.push({
+        x: a.x + Math.cos(ang) * 30, y: a.y + Math.sin(ang) * 30,
+        vx: Math.cos(ang) * 40, vy: Math.sin(ang) * 40,
+        life: 1.2, maxLife: 1.5, size: 2.5, color: '#8affd1',
+      });
+    }
     sys.planets[0].scanned = true;
     sys.planets[1].scanned = true;
     sys.planets[2].scanned = true;

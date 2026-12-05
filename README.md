@@ -3,7 +3,7 @@
 [![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Dekarizq/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 # Astral Cartographer
 
-**Chart nine lost systems. Bring the map home.**
+**Chart five lost systems. Bring the map home.**
 
 A 2D canvas top-down space exploration game for the make.fun Best Space
 Exploration Game bounty. Pilot the survey ship **SV Lantern** across five
@@ -75,6 +75,7 @@ This copies `game/` and `screenshots/` into `out/` and writes
 - `game/src/input.js` — keyboard + mouse.
 - `game/src/audio.js` — procedural WebAudio synth.
 - `game/src/random.js` — seeded RNG helpers.
+- `game/src/route.js` — fuel-and-time route planner: prices a direct burn vs swinging by a station, so every waypoint is a fuel-vs-time decision.
 - `game/src/shots.js` — deterministic staged scenes for screenshots.
 - `shots.json` — the four screenshot definitions.
 - `vendor/makefun-game.ts` — vendored make.fun dossier library (unchanged from the kit).
